@@ -1,5 +1,19 @@
 # Change Log
 
+## 2.0.7
+
+### Patch Changes
+
+- [#3260](https://github.com/ntucker/anansi/pull/3260) [`cdc2e71`](https://github.com/ntucker/anansi/commit/cdc2e717a1a38041f5a7b4637ecdd8a666f81d73) Thanks [@renovate](https://github.com/apps/renovate)! - Update `globals` to ^17.15.0
+  Update `pacote` to ^22.0.2
+  Update `string_decoder` to ^1.4.0
+
+- [#3263](https://github.com/ntucker/anansi/pull/3263) [`3aaaf19`](https://github.com/ntucker/anansi/commit/3aaaf190ae52fc01e8af7f0c367c01d32d6cc804) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@babel/eslint-parser` to ^8.1.5
+  Update `@babel/eslint-plugin` to ^8.1.5
+  Update `eslint-config-prettier` to ^10.1.9
+  Update `eslint-import-resolver-typescript` to ^4.4.6
+  Update `prettier` to ^3.10.2
+
 ## 2.0.6
 
 ### Patch Changes

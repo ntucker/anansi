@@ -1,5 +1,17 @@
 # Change Log
 
+## 22.0.7
+
+### Patch Changes
+
+- [#3260](https://github.com/ntucker/anansi/pull/3260) [`cdc2e71`](https://github.com/ntucker/anansi/commit/cdc2e717a1a38041f5a7b4637ecdd8a666f81d73) Thanks [@renovate](https://github.com/apps/renovate)! - Update `globals` to ^17.15.0
+  Update `pacote` to ^22.0.2
+  Update `string_decoder` to ^1.4.0
+
+- [#3267](https://github.com/ntucker/anansi/pull/3267) [`df5d54c`](https://github.com/ntucker/anansi/commit/df5d54cb48e226e43968b61549f7f981f77f01df) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@wyw-in-js/webpack-loader` to ^2.8.0
+  Update `enhanced-resolve` to ^5.27.2
+  Update `postcss` to ^8.5.34
+
 ## 22.0.6
 
 ### Patch Changes
