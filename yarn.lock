@@ -240,7 +240,7 @@ __metadata:
     prettier: "npm:^3.10.2"
     shelobsay: "npm:^2.0.0"
     yeoman-assert: "npm:3.1.1"
-    yeoman-environment: "npm:8.9.0"
+    yeoman-environment: "npm:8.9.1"
     yeoman-generator: "npm:^10.3.1"
     yeoman-test: "npm:11.8.2"
   languageName: unknown
@@ -24958,9 +24958,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yeoman-environment@npm:8.9.0":
-  version: 8.9.0
-  resolution: "yeoman-environment@npm:8.9.0"
+"yeoman-environment@npm:8.9.1":
+  version: 8.9.1
+  resolution: "yeoman-environment@npm:8.9.1"
   dependencies:
     "@yeoman/adapter": "npm:^5.0.0"
     "@yeoman/conflicter": "npm:^4.3.0"
@@ -24988,7 +24988,7 @@ __metadata:
     mem-fs: ^4.1.4 || ^6.0.0
   bin:
     yoe: bin/bin.cjs
-  checksum: 10c0/727eb2ee2f976e3cff8fa6846e4735a09968da2a4866176b55247bf083ab8e827bae56941e9628103e7d9452950058a6f5f4b382454cb58eb720d984e31a6ed6
+  checksum: 10c0/0db0b4eba642d9cf3cfc826b5bd81518130f0f274d5719f12ccb80def425cd840945bae7f9f1e3dccd9b38a2138e1226f4e3c524994fe692fe2352dc880fe9f3
   languageName: node
   linkType: hard
 
