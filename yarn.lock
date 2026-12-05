@@ -138,7 +138,7 @@ __metadata:
     compression: "npm:^1.8.2"
     core-js-pure: "npm:^3.40.0"
     cross-fetch: "npm:^4.1.0"
-    enhanced-resolve: "npm:^5.27.0"
+    enhanced-resolve: "npm:^5.27.2"
     express: "npm:^5.3.0"
     fs-require: "npm:^1.6.0"
     history: "npm:^5.3.0"
@@ -358,7 +358,7 @@ __metadata:
     "@types/node": "npm:^26.0.0"
     "@types/webpack-bundle-analyzer": "npm:^4.7.0"
     "@vue/preload-webpack-plugin": "npm:^2.0.0"
-    "@wyw-in-js/webpack-loader": "npm:^2.7.2"
+    "@wyw-in-js/webpack-loader": "npm:^2.8.0"
     assert: "npm:^2.1.0"
     babel-jest: "npm:^30.0.0"
     babel-loader: "npm:^10.1.1"
@@ -386,7 +386,7 @@ __metadata:
     os-browserify: "npm:^0.3.0"
     path: "npm:^0.12.7"
     path-browserify: "npm:^1.0.1"
-    postcss: "npm:^8.5.33"
+    postcss: "npm:^8.5.34"
     postcss-loader: "npm:^8.2.2"
     postcss-preset-env: "npm:^11.6.3"
     process: "npm:^0.11.10"
@@ -6264,29 +6264,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@linaria/core@npm:8.3.0, @linaria/core@npm:^8.3.0":
-  version: 8.3.0
-  resolution: "@linaria/core@npm:8.3.0"
+"@linaria/core@npm:8.4.0, @linaria/core@npm:^8.4.0":
+  version: 8.4.0
+  resolution: "@linaria/core@npm:8.4.0"
   dependencies:
-    "@wyw-in-js/processor-utils": "npm:2.7.1"
-  checksum: 10c0/b991bad0cceb0ba2bf6d80896acfeb137c1005d33894841de7b3dfd3294169858cf26ca6e866b1331807c7f9dc28baec1382bbb6174aa4197891225d1b4a10b6
+    "@wyw-in-js/processor-utils": "npm:2.7.2"
+  checksum: 10c0/2f5d34c7c4ea67c448571a997a8773f3d11207f7e25983e57552fea7f2055ce709482ff13d5096ca9745775f5e52f4e7fac6cccb26684c2832e9ed3a8e8e847f
   languageName: node
   linkType: hard
 
-"@linaria/react@npm:8.3.0":
-  version: 8.3.0
-  resolution: "@linaria/react@npm:8.3.0"
+"@linaria/react@npm:8.4.0":
+  version: 8.4.0
+  resolution: "@linaria/react@npm:8.4.0"
   dependencies:
     "@emotion/is-prop-valid": "npm:^1.2.0"
-    "@linaria/core": "npm:^8.3.0"
-    "@wyw-in-js/processor-utils": "npm:2.7.1"
-    "@wyw-in-js/shared": "npm:2.7.1"
+    "@linaria/core": "npm:^8.4.0"
+    "@wyw-in-js/processor-utils": "npm:2.7.2"
+    "@wyw-in-js/shared": "npm:2.7.2"
     minimatch: "npm:^11.0.1"
     react-html-attributes: "npm:^1.4.6"
     resolve: "npm:^1.22.8"
   peerDependencies:
     react: ">=16"
-  checksum: 10c0/1bb5af6066096f369df0be6e4050a859799c1ed9f99b385ba28c557ce30771f12ff898520221332f8fee06aeadc4b369755416c787302e828e57b957231cf0cd
+  checksum: 10c0/9fcb6847a48eb7c68f494f652bd9cf56b20a0021fd5b77cdff3a77bbf72389efe258dcf7aaabd8690fd7740e55e21ca9b2b6d0d4904b04d2f1e7560b8536ecdc
   languageName: node
   linkType: hard
 
@@ -10256,15 +10256,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wyw-in-js/processor-utils@npm:2.7.1":
-  version: 2.7.1
-  resolution: "@wyw-in-js/processor-utils@npm:2.7.1"
-  dependencies:
-    "@wyw-in-js/shared": "npm:2.7.1"
-  checksum: 10c0/f5f7075671ebbe6584d477d5d95568439dec084e2399ac0fb8aa9933a1b6d69847d2adccd7500e02ca3b26c50cc057ac24cc081461ea5b565aeb07013775a406
-  languageName: node
-  linkType: hard
-
 "@wyw-in-js/processor-utils@npm:2.7.2":
   version: 2.7.2
   resolution: "@wyw-in-js/processor-utils@npm:2.7.2"
@@ -10274,14 +10265,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wyw-in-js/shared@npm:2.7.1":
-  version: 2.7.1
-  resolution: "@wyw-in-js/shared@npm:2.7.1"
+"@wyw-in-js/processor-utils@npm:2.8.0":
+  version: 2.8.0
+  resolution: "@wyw-in-js/processor-utils@npm:2.8.0"
   dependencies:
-    debug: "npm:^4.3.4"
-    find-up: "npm:^5.0.0"
-    minimatch: "npm:^9.0.7"
-  checksum: 10c0/58f0371d6d3b22390eb43c43a583163f3ec66c3dec21b474db08e921f6b438faa32acef6a4755d8e18b2251d344d1b585c36f0c517d9ce8352a58855eb1cfc6a
+    "@wyw-in-js/shared": "npm:2.8.0"
+  checksum: 10c0/0e8a905a5689ee29f4cd3448440394c95b9519c9e81e5beabddaf39d8bb36f97f295085d0704cea5dedc5a3bfb9aed5c15d8e83428cd701bbe20eecd55c0b58f
   languageName: node
   linkType: hard
 
@@ -10296,16 +10285,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wyw-in-js/transform@npm:2.7.2":
-  version: 2.7.2
-  resolution: "@wyw-in-js/transform@npm:2.7.2"
+"@wyw-in-js/shared@npm:2.8.0":
+  version: 2.8.0
+  resolution: "@wyw-in-js/shared@npm:2.8.0"
+  dependencies:
+    debug: "npm:^4.3.4"
+    find-up: "npm:^5.0.0"
+    minimatch: "npm:^11.0.5"
+  checksum: 10c0/e863ba9fe5c3d0ea3b428d97d6b456d57876904df3528f0a0581fc310bea56635756ab7fe0dbd54f144ca31c4ad2c8357cb2dc652a27bf378a920f1201171716
+  languageName: node
+  linkType: hard
+
+"@wyw-in-js/transform@npm:2.8.0":
+  version: 2.8.0
+  resolution: "@wyw-in-js/transform@npm:2.8.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
     "@jridgewell/trace-mapping": "npm:^0.3.31"
-    "@wyw-in-js/processor-utils": "npm:2.7.2"
-    "@wyw-in-js/shared": "npm:2.7.2"
+    "@wyw-in-js/processor-utils": "npm:2.8.0"
+    "@wyw-in-js/shared": "npm:2.8.0"
     cosmiconfig: "npm:^8.0.0"
-    happy-dom: "npm:^20.8.9"
+    happy-dom: "npm:^21.0.4"
     minimatch: "npm:^11.0.5"
     oxc-parser: "npm:^0.131.0"
     oxc-resolver: "npm:^11.19.1"
@@ -10313,19 +10313,19 @@ __metadata:
     source-map: "npm:^0.7.4"
     stylis: "npm:^4.3.0"
     ts-invariant: "npm:^0.10.3"
-  checksum: 10c0/fc4c925a724171c95a9b31f5bb5b735cb3ea23cc110959bab6ad864abf77d503d0e7b81e2808f24e6fd2a2e1869f9b26a1374a9fa4aa913f5771516cebeeffde
+  checksum: 10c0/37c056b1dc55d76710d2cb3494e9859c8c240b24b9b29e379b3d861ec643ab6b1f24746cd0c2584df64185960cbe7c34aec0d8866c84f8eab357f43576783597
   languageName: node
   linkType: hard
 
-"@wyw-in-js/webpack-loader@npm:^2.7.2":
-  version: 2.7.2
-  resolution: "@wyw-in-js/webpack-loader@npm:2.7.2"
+"@wyw-in-js/webpack-loader@npm:^2.8.0":
+  version: 2.8.0
+  resolution: "@wyw-in-js/webpack-loader@npm:2.8.0"
   dependencies:
-    "@wyw-in-js/shared": "npm:2.7.2"
-    "@wyw-in-js/transform": "npm:2.7.2"
+    "@wyw-in-js/shared": "npm:2.8.0"
+    "@wyw-in-js/transform": "npm:2.8.0"
   peerDependencies:
     webpack: ^5.76.0
-  checksum: 10c0/b84f044a6d0f48fcc97ebb2e4bde166aeae9d8aabb6e02306c5a90eb814e43f9dc18e48074ede50a513128c2a510723c7458ca35e98a8cd782ff0a144fe02880
+  checksum: 10c0/9ed5b5f53c0dead27dbed7ed0c2fd906a3e9d419007a894879c75d17e84bd6a2290d2eafa3fab0349671b7daa875b5059b7c8eebad5f833e2cf42fe825b32c3f
   languageName: node
   linkType: hard
 
@@ -13539,13 +13539,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"enhanced-resolve@npm:^5.27.0, enhanced-resolve@npm:^5.7.0":
-  version: 5.27.0
-  resolution: "enhanced-resolve@npm:5.27.0"
+"enhanced-resolve@npm:^5.27.0, enhanced-resolve@npm:^5.27.2, enhanced-resolve@npm:^5.7.0":
+  version: 5.27.2
+  resolution: "enhanced-resolve@npm:5.27.2"
   dependencies:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.3.3"
-  checksum: 10c0/13bf96a1d49fdd752b8583c3f93e8afeca88f8e6ec9c5db7335d06b292839010ea66583d6dffe56728c6ec4491d840d393b8f44bbe02dcdb87645a3f891c65c3
+  checksum: 10c0/b7a071da3866549b688a8283406f6a3416147a7394157f231177e09a407086f390adbe5ef28be33d81483ce14aa1c6d5c47149c5a1fd75db6a17bdd211bb9246
   languageName: node
   linkType: hard
 
@@ -14292,8 +14292,8 @@ __metadata:
     "@babel/core": "npm:^8.0.0"
     "@babel/plugin-transform-modules-commonjs": "npm:8.1.5"
     "@babel/runtime-corejs3": "npm:8.1.5"
-    "@linaria/core": "npm:8.3.0"
-    "@linaria/react": "npm:8.3.0"
+    "@linaria/core": "npm:8.4.0"
+    "@linaria/react": "npm:8.4.0"
     "@types/eslint": "npm:^9.0.0"
     "@types/node": "npm:^26.0.0"
     "@types/react": "npm:19.3.3"
@@ -14339,8 +14339,8 @@ __metadata:
     "@data-client/react": "npm:0.19.2"
     "@data-client/rest": "npm:0.19.2"
     "@data-client/test": "npm:0.19.0"
-    "@linaria/core": "npm:8.3.0"
-    "@linaria/react": "npm:8.3.0"
+    "@linaria/core": "npm:8.4.0"
+    "@linaria/react": "npm:8.4.0"
     "@types/eslint": "npm:9.6.1"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:26.6.11"
@@ -18228,7 +18228,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^9.0.4, minimatch@npm:^9.0.7, minimatch@npm:^9.0.9":
+"minimatch@npm:^9.0.4, minimatch@npm:^9.0.9":
   version: 9.0.9
   resolution: "minimatch@npm:9.0.9"
   dependencies:
@@ -20674,14 +20674,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.4.40, postcss@npm:^8.5.33":
-  version: 8.5.33
-  resolution: "postcss@npm:8.5.33"
+"postcss@npm:^8.4.40, postcss@npm:^8.5.34":
+  version: 8.5.34
+  resolution: "postcss@npm:8.5.34"
   dependencies:
     nanoid: "npm:^3.3.20"
     picocolors: "npm:^1.1.1"
-    source-map-js: "npm:^1.2.2"
-  checksum: 10c0/8711c5ad32a798813ae52dd51024881915ecc6171030f9cc1d3766d1969da20ade4cf71a645d7e54668cb45cb9622eac938dc1ce91fe1f9a0fa5f0bc8cbaa05a
+    source-map-js: "npm:^1.2.4"
+  checksum: 10c0/8345019777ceeda8c4a9b8c3155840b591ebb63e1b659762f9ea88f897b3d29dd1d0915fca9359704a515b6d49c3a0761ec77a13d469090979c3b405699960d0
   languageName: node
   linkType: hard
 
@@ -22591,10 +22591,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"source-map-js@npm:>=0.6.2 <2.0.0, source-map-js@npm:^1.0.1, source-map-js@npm:^1.2.2":
-  version: 1.2.2
-  resolution: "source-map-js@npm:1.2.2"
-  checksum: 10c0/d5d6dec62266834f83dd4f8a2606a196fb1a006ca5d53b0ef80ee513b7eba2f4e2ae241f4bc129ae7e9b80dea24f6e3d92b446b7e6e96be7653cab8888168a94
+"source-map-js@npm:>=0.6.2 <2.0.0, source-map-js@npm:^1.0.1, source-map-js@npm:^1.2.4":
+  version: 1.3.0
+  resolution: "source-map-js@npm:1.3.0"
+  checksum: 10c0/c74634dba914a96d6da21a7adb0a9830f5c42d23e9f63ab7d07d13c1668ea152544ae5ea84de0b111e8c7f1830beb6293587c5649c7e896cb06743b23aba4545
   languageName: node
   linkType: hard
 
