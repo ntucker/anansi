@@ -1,5 +1,21 @@
 # Change Log
 
+## 7.0.4
+
+### Patch Changes
+
+- [#3262](https://github.com/ntucker/anansi/pull/3262) [`1d1d54f`](https://github.com/ntucker/anansi/commit/1d1d54ff807dbbdc6742a3f417ae6408019ef42e) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@babel/plugin-proposal-decorators` to ^8.1.5
+  Update `@babel/plugin-proposal-export-default-from` to ^8.1.5
+  Update `@babel/plugin-transform-class-properties` to ^8.1.5
+  Update `@babel/plugin-transform-class-static-block` to ^8.1.5
+  Update `@babel/plugin-transform-private-methods` to ^8.1.5
+  Update `@babel/plugin-transform-react-constant-elements` to ^8.1.5
+  Update `@babel/plugin-transform-react-inline-elements` to ^8.1.5
+  Update `@babel/plugin-transform-runtime` to ^8.1.5
+  Update `@babel/plugin-transform-typescript` to ^8.1.5
+  Update `@babel/preset-env` to ^8.1.5
+  Update `@babel/preset-react` to ^8.1.5
+
 ## 7.0.3
 
 ### Patch Changes
