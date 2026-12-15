@@ -57,19 +57,24 @@ program
     // absolute, so a --dir like '-x' can't parse as an editor flag below
     const cwd = path.resolve(options.dir || projectName);
     try {
-      if (!options.dir) fs.mkdirSync(cwd, { recursive: true });
+      // --dir never reaches this mkdir: it only runs without --dir, when cwd
+      // is the validated projectName, a single segment under process.cwd()
+      if (!options.dir) fs.mkdirSync(cwd, { recursive: true }); // NOSONAR
       // get rid of 'file://' prefix
       const generatorPath = resolve(
         '@anansi/generator-js',
         import.meta.url,
       ).substring(7);
-      const yosub = execa('npx', ['yo', generatorPath, projectName], {
+      const yoOptions = {
         stdio: ['pipe', process.stdout, process.stderr],
         cwd,
         env: {
           PATH: `${process.env.PATH}:${__dirname}/node_modules/.bin`,
         },
-      });
+      };
+      // no shell, and parseProjectName leaves no leading '-', whitespace or
+      // metacharacters, so projectName stays one literal argument
+      const yosub = execa('npx', ['yo', generatorPath, projectName], yoOptions); // NOSONAR
       // pipe with raw mode allows us to know when this exits with Ctrl+C (SIGINT)
       process.stdin.setRawMode(true);
       process.stdin.pipe(yosub.stdin, { end: false });
@@ -92,7 +97,8 @@ program
       }
       if (editor) {
         console.log('\nProject setup complete! Opening editor now...');
-        await execa(editor, [cwd, readme], { stdio: 'inherit' });
+        // no shell, and both paths are absolute, so neither parses as a flag
+        await execa(editor, [cwd, readme], { stdio: 'inherit' }); // NOSONAR
       }
     } catch (error) {
       // Don't display error for user-triggered exit (SIGINT)
