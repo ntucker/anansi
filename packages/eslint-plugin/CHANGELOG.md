@@ -1,5 +1,14 @@
 # Change Log
 
+## 2.0.7
+
+### Patch Changes
+
+- [#3263](https://github.com/ntucker/anansi/pull/3263) [`3aaaf19`](https://github.com/ntucker/anansi/commit/3aaaf190ae52fc01e8af7f0c367c01d32d6cc804) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@babel/eslint-parser` to ^8.1.7
+  Update `@typescript-eslint/parser` to ^8.75.0
+  Update `eslint-config-prettier` to ^10.2.0
+  Update `typescript-eslint` to ^8.75.0
+
 ## 2.0.6
 
 ### Patch Changes

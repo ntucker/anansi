@@ -1,5 +1,13 @@
 # Change Log
 
+## 7.0.4
+
+### Patch Changes
+
+- [#3262](https://github.com/ntucker/anansi/pull/3262) [`1d1d54f`](https://github.com/ntucker/anansi/commit/1d1d54ff807dbbdc6742a3f417ae6408019ef42e) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@babel/plugin-proposal-decorators` to ^8.1.7
+  Update `@babel/plugin-transform-runtime` to ^8.1.6
+  Update `@babel/plugin-transform-typescript` to ^8.1.7
+
 ## 7.0.3
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # Change Log
 
+## 22.0.7
+
+### Patch Changes
+
+- [#3267](https://github.com/ntucker/anansi/pull/3267) [`df5d54c`](https://github.com/ntucker/anansi/commit/df5d54cb48e226e43968b61549f7f981f77f01df) Thanks [@renovate](https://github.com/apps/renovate)! - Update `postcss` to ^8.5.35
+  Update `webpack-dev-server` to ^6.2.1
+
 ## 22.0.6
 
 ### Patch Changes

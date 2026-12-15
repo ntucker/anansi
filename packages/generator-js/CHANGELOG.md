@@ -1,5 +1,15 @@
 # Change Log
 
+## 13.0.5
+
+### Patch Changes
+
+- [#3260](https://github.com/ntucker/anansi/pull/3260) [`cdc2e71`](https://github.com/ntucker/anansi/commit/cdc2e717a1a38041f5a7b4637ecdd8a666f81d73) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@types/node` to ^26.6.12
+  Update `@yeoman/types` to ^1.15.0
+
+- [#3268](https://github.com/ntucker/anansi/pull/3268) [`4b7b879`](https://github.com/ntucker/anansi/commit/4b7b87998ed7159cbb53f9cc2a8254c72b973719) Thanks [@renovate](https://github.com/apps/renovate)! - Update `mem-fs` to ^6.1.1
+  Update `yeoman-generator` to ^10.6.0
+
 ## 13.0.4
 
 ### Patch Changes
