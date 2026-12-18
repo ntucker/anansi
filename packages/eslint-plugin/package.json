@@ -38,11 +38,11 @@
     "node": "^22.18.0 || >=24.11.0"
   },
   "dependencies": {
-    "@babel/eslint-parser": "^8.1.7",
+    "@babel/eslint-parser": "^8.1.8",
     "@babel/eslint-plugin": "^8.1.5",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-import-resolver-webpack": "^0.13.11",
@@ -52,7 +52,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "semver": "^7.8.6",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   },
   "devDependencies": {
     "@babel/core": "^8.0.0",
