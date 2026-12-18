@@ -222,12 +222,10 @@ function buildPreset(api, options = {}) {
         readTsConfig(dir, base)
       : readTsConfig(dir);
     if (tsconfig.options.paths) {
-      for (const k in tsconfig.options.paths) {
-        const key = globToRegExp(k).toString().replace('.*', '(.*)');
-        options.resolver.alias[key.substring(1, key.length - 1)] =
-          './' + tsconfig.options.paths[k][0].replace('*', '\\1');
-      }
-      options.resolver.root = [path.resolve(tsconfig.options.baseUrl)];
+      Object.assign(
+        options.resolver.alias,
+        tsconfigPathAliases(tsconfig.options, dir, options.resolver.cwd),
+      );
       options.resolver.root = [
         ...(tsconfig.options.baseUrl ? [tsconfig.options.baseUrl] : []),
         ...(tsconfig.options.rootDir ?
@@ -445,6 +443,39 @@ function buildPreset(api, options = {}) {
 }
 
 module.exports = buildPreset;
+
+/** module-resolver aliases for tsconfig `paths`, pointing where TypeScript resolves them */
+function tsconfigPathAliases(compilerOptions, configDir, resolverCwd) {
+  // TypeScript resolves paths against baseUrl, else the config that set them
+  const pathsBase =
+    compilerOptions.baseUrl ?? compilerOptions.pathsBasePath ?? configDir;
+  // module-resolver resolves relative targets from its cwd; 'babelrc' and
+  // 'packagejson' vary per file, so those fall back to process.cwd()
+  const aliasBase =
+    resolverCwd && resolverCwd !== 'babelrc' && resolverCwd !== 'packagejson' ?
+      path.resolve(resolverCwd)
+    : process.cwd();
+  const aliases = {};
+  for (const k in compilerOptions.paths) {
+    const key = globToRegExp(k).toString().replace('.*', '(.*)');
+    const relative = path.relative(
+      aliasBase,
+      path.resolve(pathsBase, compilerOptions.paths[k][0]),
+    );
+    // module-resolver reads backslashes in targets as regex escapes
+    const posix = relative.split(path.sep).join('/');
+    // path.relative stays absolute across Windows drives
+    const target =
+      path.isAbsolute(relative) ? posix : toRelativeSpecifier(posix);
+    aliases[key.substring(1, key.length - 1)] = target.replace('*', '\\1');
+  }
+  return aliases;
+}
+
+// module-resolver only rewrites '.'-prefixed targets relative to each file
+function toRelativeSpecifier(posixPath) {
+  return /^\.\.?(\/|$)/.test(posixPath) ? posixPath : `./${posixPath}`;
+}
 
 function getEnvOptions(
   babelNode,

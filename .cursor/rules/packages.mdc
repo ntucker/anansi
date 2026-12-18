@@ -22,7 +22,7 @@ Run from the repo root. Yarn 4 never runs `pre*` scripts on its own, so a `prete
 | `@pojo-router/core` (`pojo-router`) | `run test` (Controller matching/building; also type-checks `@ts-expect-error` assertions), `run test:type`, `run build`; `example-react-18` uses it through `@anansi/router` |
 | `@anansi/router` (`router`) | No tests. `run test:type`, `run build`, `example-react-18` |
 | `@anansi/storybook` (`storybook`) | No tests. `run test:type`, `run build`, `yarn workspace example-typescript build:storybook` |
-| `@anansi/ts-utils` (`ts-utils`) | `run build` |
+| `@anansi/ts-utils` (`ts-utils`) | `run build`, then `run test` (reads fixtures through TypeScript 6 and through `@typescript/native`'s `typescript/sync`) |
 | `@anansi/webpack-config` (`webpack-config-anansi`) | `run test` (unit and fixture builds), `run build`, then the example builds |
 
 ## What CI misses

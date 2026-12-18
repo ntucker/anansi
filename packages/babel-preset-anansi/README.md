@@ -339,6 +339,8 @@ module.exports = {
 
 Merges with [module resolver](#module-resolver-options) options
 
+Reads the config with `typescript` 3–6 or 7.1+. TypeScript 7.0 needs `typescript` aliased to `npm:@typescript/typescript6`.
+
 ##### TS_CONFIG_PATH
 
 Overrides `tsConfigPath`.

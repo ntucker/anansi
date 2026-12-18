@@ -74,6 +74,70 @@ describe('buildPreset', () => {
     expect(preset.overrides).toBeDefined();
   });
 
+  it.each([
+    [
+      'inherited from an extended config',
+      { extends: '../tsconfig.json' },
+      '../../shared',
+    ],
+    [
+      'relative to baseUrl',
+      { compilerOptions: { baseUrl: '..', paths: { '@pkg/*': ['shared/*'] } } },
+      '../../shared',
+    ],
+    [
+      'into a dot-prefixed directory',
+      { compilerOptions: { paths: { '@pkg/*': ['./.generated/*'] } } },
+      '../.generated',
+    ],
+    [
+      'against an explicit resolver cwd',
+      { extends: '../tsconfig.json' },
+      '../../shared',
+      { cwd: '..' },
+    ],
+  ])(
+    'should resolve tsconfig paths %s, from a different cwd',
+    (_, appConfig, expected, resolver = {}) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anansi-tsconfig-'));
+      const files = {
+        'tsconfig.json': JSON.stringify({
+          compilerOptions: { paths: { '@pkg/*': ['./shared/*'] } },
+        }),
+        'app/tsconfig.json': JSON.stringify(appConfig),
+        'shared/index.ts': 'export const x = 1;',
+        'app/.generated/index.ts': 'export const x = 1;',
+      };
+      for (const [file, content] of Object.entries(files)) {
+        fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+        fs.writeFileSync(path.join(dir, file), content);
+      }
+      const cwd = jest
+        .spyOn(process, 'cwd')
+        .mockReturnValue(path.join(dir, 'app'));
+      try {
+        api.env.mockReturnValue('development');
+        const preset = buildPreset(api, {
+          tsConfigPath: path.join(dir, 'app', 'tsconfig.json'),
+          resolver: { root: [], alias: {}, ...resolver },
+        });
+        const { code } = require('@babel/core').transformSync(
+          `export { x } from '@pkg/index';`,
+          {
+            filename: path.join(dir, 'app', 'src', 'test.ts'),
+            babelrc: false,
+            configFile: false,
+            presets: [preset],
+          },
+        );
+        expect(code).toContain(`from "${expected}"`);
+      } finally {
+        cwd.mockRestore();
+        fs.rmSync(dir, { recursive: true });
+      }
+    },
+  );
+
   it('should handle decorators configuration', () => {
     api.env.mockReturnValue('development');
     const preset = buildPreset(api, {

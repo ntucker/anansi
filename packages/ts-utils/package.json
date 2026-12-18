@@ -5,8 +5,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "test:ci": "echo \"Error: no test specified\"",
+    "test": "node --test __tests__/readTsConfig.test.js",
+    "test:ci": "node --test __tests__/readTsConfig.test.js",
     "build": "yarn g:tsc --build",
     "build:clean": "yarn g:clean"
   },
@@ -32,7 +32,7 @@
     "node": ">=10.13.0"
   },
   "peerDependencies": {
-    "typescript": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0"
+    "typescript": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.1.0"
   },
   "peerDependenciesMeta": {
     "typescript": {
@@ -40,6 +40,8 @@
     }
   },
   "devDependencies": {
-    "@types/node": "^26.0.0"
+    "@types/node": "^26.0.0",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   }
 }
