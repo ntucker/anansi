@@ -1,5 +1,13 @@
 # Change Log
 
+## 0.4.0
+
+### Minor Changes
+
+- [#3278](https://github.com/ntucker/anansi/pull/3278) [`27cfa72`](https://github.com/ntucker/anansi/commit/27cfa72f8111eb86ec545ddaeeda9439918f731f) - Support TypeScript 7.1+: `readTsConfig` reads tsconfig through `typescript/sync` when `typescript` has no JS API, and still uses the JS API on TypeScript 3–6. The `typescript` peer range now accepts `^7.1.0`.
+
+  `readTsConfig` now returns `ParsedTsConfig`, declared by this package, instead of `ts.ParsedCommandLine`, so its declarations type-check on TypeScript 7. `errors` now also includes read errors for malformed JSON.
+
 ## 0.3.14
 
 ### Patch Changes

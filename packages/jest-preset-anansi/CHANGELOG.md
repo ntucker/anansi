@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.12.4
+
+### Patch Changes
+
+- Updated dependencies [[`27cfa72`](https://github.com/ntucker/anansi/commit/27cfa72f8111eb86ec545ddaeeda9439918f731f)]:
+  - @anansi/ts-utils@0.4.0
+
 ## 0.12.3
 
 ### Patch Changes

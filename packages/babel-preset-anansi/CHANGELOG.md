@@ -1,5 +1,15 @@
 # Change Log
 
+## 7.0.5
+
+### Patch Changes
+
+- [#3278](https://github.com/ntucker/anansi/pull/3278) [`27cfa72`](https://github.com/ntucker/anansi/commit/27cfa72f8111eb86ec545ddaeeda9439918f731f) - `tsConfigPath` works with TypeScript 7.1+ (peer range now accepts `typescript@^7.1.0`), and no longer throws when tsconfig has `paths` but no `baseUrl`. `paths` now resolve the way TypeScript resolves them: against `baseUrl`, else the config that defines them (including an extended config), rather than Babel's cwd.
+
+- [#3280](https://github.com/ntucker/anansi/pull/3280) [`4a7b6d6`](https://github.com/ntucker/anansi/commit/4a7b6d61a9a121ecefe20badb6710b409adc12f9) Thanks [@renovate](https://github.com/apps/renovate)! - Update `@babel/plugin-transform-typescript` to ^8.1.8
+- Updated dependencies [[`27cfa72`](https://github.com/ntucker/anansi/commit/27cfa72f8111eb86ec545ddaeeda9439918f731f)]:
+  - @anansi/ts-utils@0.4.0
+
 ## 7.0.4
 
 ### Patch Changes
