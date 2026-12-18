@@ -74,6 +74,25 @@ describe('buildPreset', () => {
     expect(preset.overrides).toBeDefined();
   });
 
+  it('should alias tsconfig paths without baseUrl', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anansi-tsconfig-'));
+    try {
+      fs.writeFileSync(
+        path.join(dir, 'tsconfig.json'),
+        JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } }),
+      );
+      api.env.mockReturnValue('development');
+      const [, resolver] = buildPreset(api, {
+        tsConfigPath: path.join(dir, 'tsconfig.json'),
+      }).plugins.find(
+        p => p && p[0] === require('babel-plugin-module-resolver').default,
+      );
+      expect(resolver.alias).toHaveProperty(['^@\\/(.*)$']);
+    } finally {
+      fs.rmSync(dir, { recursive: true });
+    }
+  });
+
   it('should handle decorators configuration', () => {
     api.env.mockReturnValue('development');
     const preset = buildPreset(api, {

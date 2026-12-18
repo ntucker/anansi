@@ -36,7 +36,8 @@ defaults:
 - `hasJsxRuntime` defaults to true; set false only for React <=16.13.
   `developmentSourceSelf` (dev `__source`/`__self`) defaults to true only for
   React < 19.2.
-- Imports: `tsConfigPath` applies tsconfig `paths`; `resolverRoot`,
+- Imports: `tsConfigPath` applies tsconfig `paths` (needs `typescript` 3–6
+  or 7.1+; 7.0 needs the `@typescript/typescript6` alias); `resolverRoot`,
   `resolverAlias` and `resolver` configure module-resolver; `~/` maps to
   `./src` (`rootPathSuffix`, `rootPathPrefix`).
 - `decoratorsOptions.version` is `2023-11` (default) or `legacy`; Babel 8
