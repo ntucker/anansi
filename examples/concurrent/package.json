@@ -26,11 +26,11 @@
     "startCommand": "yarn start"
   },
   "devDependencies": {
-    "@anansi/babel-preset": "^7.0.4",
+    "@anansi/babel-preset": "^7.0.5",
     "@anansi/browserslist-config": "^1.7.7",
     "@anansi/cli": "^4.0.3",
-    "@anansi/eslint-plugin": "^2.0.7",
-    "@anansi/jest-preset": "^0.12.3",
+    "@anansi/eslint-plugin": "^2.0.8",
+    "@anansi/jest-preset": "^0.12.4",
     "@anansi/webpack-config": "^22.0.7",
     "@babel/core": "8.1.8",
     "@data-client/test": "0.19.0",
@@ -49,7 +49,7 @@
     "webpack-dev-server": "6.4.0"
   },
   "dependencies": {
-    "@anansi/core": "^0.23.5",
+    "@anansi/core": "^0.23.6",
     "@anansi/router": "^0.11.1",
     "@ant-design/cssinjs": "2.2.0",
     "@ant-design/icons": "6.3.4",

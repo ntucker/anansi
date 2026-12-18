@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.23.6
+
+### Patch Changes
+
+- [#3282](https://github.com/ntucker/anansi/pull/3282) [`3b62dae`](https://github.com/ntucker/anansi/commit/3b62daefdfe80bc7cd78b8e9c732274461624430) Thanks [@renovate](https://github.com/apps/renovate)! - Update `enhanced-resolve` to ^5.27.3
+  Update `webpack-dev-server` to ^6.4.0
+
 ## 0.23.5
 
 ### Patch Changes
