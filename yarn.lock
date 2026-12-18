@@ -340,8 +340,10 @@ __metadata:
   resolution: "@anansi/ts-utils@workspace:packages/ts-utils"
   dependencies:
     "@types/node": "npm:^26.0.0"
+    "@typescript/native": "npm:typescript@7.1.2"
+    typescript: "npm:@typescript/typescript6@6.0.2"
   peerDependencies:
-    typescript: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0
+    typescript: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.1.0
   peerDependenciesMeta:
     typescript:
       optional: true

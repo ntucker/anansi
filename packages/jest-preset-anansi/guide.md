@@ -45,8 +45,9 @@ config file.
 
 ## TypeScript 7
 
-ts-jest and the tsconfig reader need TypeScript's JS API, which 7.0 doesn't
-ship. Keep 6.0 as `typescript` and add 7.0's `tsc` beside it:
+ts-jest needs TypeScript's JS API, which TypeScript 7 doesn't ship (the
+preset's tsconfig reader also works on 7.1+ through `typescript/sync`, but
+ts-jest doesn't). Keep 6.0 as `typescript` and add 7's `tsc` beside it:
 
 ```json
 {
@@ -55,6 +56,6 @@ ship. Keep 6.0 as `typescript` and add 7.0's `tsc` beside it:
 }
 ```
 
-ts-jest then type checks on 6.0 while `tsc` checks on 7.0, and the two can
+ts-jest then type checks on 6.0 while `tsc` checks on 7, and the two can
 disagree. Treat `tsc --noEmit` as the source of truth; if only ts-jest
 fails, set `ANANSI_JEST_TYPECHECK=false` (see Env).
