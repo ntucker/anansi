@@ -8,7 +8,7 @@ export interface ParsedTsConfig {
   fileNames: string[];
   /** Read and parse errors */
   errors: TsConfigDiagnostic[];
-  raw?: any;
+  raw?: unknown;
 }
 export interface TsConfigDiagnostic {
   messageText: string | DiagnosticMessageChain;
@@ -62,15 +62,7 @@ interface SyncDiagnostic {
 }
 
 function readWithSyncApi(path: string, configName: string): ParsedTsConfig {
-  let API: new () => SyncAPI;
-  try {
-    ({ API } = require('typescript/sync'));
-  } catch (e) {
-    throw new Error(
-      `typescript@${ts.version} has no JS API. Upgrade to TypeScript 7.1+ (needs Node 20.19+ or 22.12+), or alias "typescript" to "npm:@typescript/typescript6" and install TypeScript 7 as "@typescript/native": "npm:typescript@^7".`,
-      { cause: e },
-    );
-  }
+  const API = loadSyncAPI();
   const configDirectory = resolve(path);
   const configFileName = findConfigFile(configDirectory, configName);
   if (!configFileName) throw notFound(path, configName);
@@ -87,6 +79,34 @@ function readWithSyncApi(path: string, configName: string): ParsedTsConfig {
   } finally {
     api.close();
   }
+}
+
+/** Errors meaning `typescript/sync` is absent (TS 3–7.0) or unloadable from CommonJS (older Node). */
+const UNAVAILABLE_CODES = [
+  'MODULE_NOT_FOUND',
+  'ERR_PACKAGE_PATH_NOT_EXPORTED',
+  'ERR_REQUIRE_ESM',
+];
+
+function loadSyncAPI(): new () => SyncAPI {
+  try {
+    return require('typescript/sync').API;
+  } catch (e: unknown) {
+    if (!isUnavailable(e)) throw e;
+    throw new Error(
+      `typescript@${ts.version} has no JS API. Upgrade to TypeScript 7.1+ (needs Node 20.19+ or 22.12+), or alias "typescript" to "npm:@typescript/typescript6" and install TypeScript 7 as "@typescript/native": "npm:typescript@^7".`,
+      { cause: e },
+    );
+  }
+}
+
+function isUnavailable(e: unknown) {
+  return (
+    e instanceof Error &&
+    'code' in e &&
+    typeof e.code === 'string' &&
+    UNAVAILABLE_CODES.includes(e.code)
+  );
 }
 
 function findConfigFile(dir: string, configName: string) {

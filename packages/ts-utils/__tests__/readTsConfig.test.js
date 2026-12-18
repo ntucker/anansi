@@ -123,3 +123,17 @@ it('explains how to fix TypeScript 7.0, which has no typescript/sync', () => {
     /has no JS API\. Upgrade to TypeScript 7\.1\+/,
   );
 });
+
+it('rethrows typescript/sync load errors other than it being absent', () => {
+  assert.throws(
+    () =>
+      withTypescript(
+        request =>
+          request === 'typescript' ? '@typescript/native'
+          : request === 'typescript/sync' ? join(fixtures, 'throwing-sync.js')
+          : undefined,
+        readTsConfig => readTsConfig(app),
+      ),
+    /^Error: sync API failed to load$/,
+  );
+});
