@@ -129,7 +129,7 @@ __metadata:
     "@types/compression": "npm:1.8.1"
     "@types/express": "npm:^5.0.6"
     "@types/node": "npm:^26.0.0"
-    "@types/react": "npm:19.3.3"
+    "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@types/source-map-support": "npm:0.5.10"
     "@types/tmp": "npm:0.2.6"
@@ -4644,26 +4644,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@data-client/endpoint@npm:0.19.2, @data-client/endpoint@npm:^0.19.0, @data-client/endpoint@npm:^0.19.2":
-  version: 0.19.2
-  resolution: "@data-client/endpoint@npm:0.19.2"
+"@data-client/endpoint@npm:0.19.3, @data-client/endpoint@npm:^0.19.0, @data-client/endpoint@npm:^0.19.3":
+  version: 0.19.3
+  resolution: "@data-client/endpoint@npm:0.19.3"
   dependencies:
     "@babel/runtime": "npm:^7.20.0 || ^8.0.0"
   bin:
     data-client-skills: ./bin/data-client-skills.mjs
-  checksum: 10c0/d90c1bbe04916e6562e24a271e39b0fedd3101cc625a3889ccbe2953e95f01a10b506b38940f7ecc915fc6b1d7181a3c72612d898fa439bab266d7caa992646e
+  checksum: 10c0/24f3efca33b17637a35b03324ff4f541597c1973c381c519ddeae243ffebd569e0d4cdab703df57dc1691d354f4ce67e26b94dae9d362270f23a48a04053160c
   languageName: node
   linkType: hard
 
-"@data-client/graphql@npm:0.19.2":
-  version: 0.19.2
-  resolution: "@data-client/graphql@npm:0.19.2"
+"@data-client/graphql@npm:0.19.3":
+  version: 0.19.3
+  resolution: "@data-client/graphql@npm:0.19.3"
   dependencies:
     "@babel/runtime": "npm:^7.20.0 || ^8.0.0"
-    "@data-client/endpoint": "npm:^0.19.2"
+    "@data-client/endpoint": "npm:^0.19.3"
   bin:
     data-client-skills: ./bin/data-client-skills.mjs
-  checksum: 10c0/5dc4708100a5dd80b77949a15b296a17868ca7b8b48ee6654788c8f3ccba511db723cdfaf48e03accf285a6bead0aac9ef3bfee48e913b1ba091fd610b805b86
+  checksum: 10c0/bd6550f4fe20e1cfddb6a6a9e7e5bee23388229505cf7e721cb5ea50ff449c5f2b6b694a27aa4a412f248c5cf4ad38dab829b1e4226aaedd7d23ffb026029fbe
   languageName: node
   linkType: hard
 
@@ -4740,16 +4740,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@data-client/rest@npm:0.19.2":
-  version: 0.19.2
-  resolution: "@data-client/rest@npm:0.19.2"
+"@data-client/rest@npm:0.19.3":
+  version: 0.19.3
+  resolution: "@data-client/rest@npm:0.19.3"
   dependencies:
     "@babel/runtime": "npm:^7.20.0 || ^8.0.0"
-    "@data-client/endpoint": "npm:^0.19.2"
+    "@data-client/endpoint": "npm:^0.19.3"
     path-to-regexp: "npm:^8.1.0"
   bin:
     data-client-skills: ./bin/data-client-skills.mjs
-  checksum: 10c0/f470f5473861a75081894f26e6d9add24a00fbcab54d2c8f9be5b39612a7345abefd12afd779b007021210983cb410aaca7745731fe78b66b051b97faa86776b
+  checksum: 10c0/083795e6a462743ef74b21c8600b7a07ed4dbeb66950d42a06d0c739777cdfc53925eb6f5a67c84a34b6902a80accf5bb86417f7d78172353738482b16ed0e64
   languageName: node
   linkType: hard
 
@@ -9339,12 +9339,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:19.3.3":
-  version: 19.3.3
-  resolution: "@types/react@npm:19.3.3"
+"@types/react@npm:19.3.4":
+  version: 19.3.4
+  resolution: "@types/react@npm:19.3.4"
   dependencies:
     csstype: "npm:^3.2.2"
-  checksum: 10c0/b435951e715578f769df747431bcdd95e07b93238008365622b76d46e3ec76235c869d3007b2ea9063c30f05c35dc3baa2d9833bf09c3faf1e548f0e028f79ec
+  checksum: 10c0/e064123fbae0fc1440a97737f1a54f344aae2d324f53822845c55fb2f11b5adfd55a93125200c70febbd14ee3018baf308c9c417e3a2c7179cfe9aad47a8173c
   languageName: node
   linkType: hard
 
@@ -10701,9 +10701,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"antd@npm:6.7.3":
-  version: 6.7.3
-  resolution: "antd@npm:6.7.3"
+"antd@npm:6.7.4":
+  version: 6.7.4
+  resolution: "antd@npm:6.7.4"
   dependencies:
     "@ant-design/colors": "npm:^8.0.1"
     "@ant-design/cssinjs": "npm:~2.1.2"
@@ -10752,11 +10752,10 @@ __metadata:
     clsx: "npm:^2.1.1"
     dayjs: "npm:^1.11.11"
     scroll-into-view-if-needed: "npm:^3.2.1"
-    throttle-debounce: "npm:^5.0.2"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10c0/771618c37b8164ee39d13bbe0e0282d40b76814770306134b78f6dda7d6d14d8db2d8996b3af9bcaff97c573013e55920e09f265ef803db255c9c2a0caabfdf2
+  checksum: 10c0/44e457148babcc3037151f7b1b7bcb647580c1af77221be06317b6427033baaa5d01f532161e244a9afdb7ec7ea9a737099854cf117eb1b8f22a49b51e0a2b85
   languageName: node
   linkType: hard
 
@@ -14300,7 +14299,7 @@ __metadata:
     "@linaria/react": "npm:8.5.0"
     "@types/eslint": "npm:^9.0.0"
     "@types/node": "npm:^26.0.0"
-    "@types/react": "npm:19.3.3"
+    "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@types/react-router-dom": "npm:5.3.3"
     babel-loader: "npm:10.1.1"
@@ -14337,21 +14336,21 @@ __metadata:
     "@ant-design/icons": "npm:6.3.4"
     "@babel/core": "npm:8.1.8"
     "@babel/runtime-corejs3": "npm:8.1.8"
-    "@data-client/endpoint": "npm:0.19.2"
+    "@data-client/endpoint": "npm:0.19.3"
     "@data-client/hooks": "npm:0.2.0"
     "@data-client/img": "npm:0.19.0"
     "@data-client/react": "npm:0.19.2"
-    "@data-client/rest": "npm:0.19.2"
+    "@data-client/rest": "npm:0.19.3"
     "@data-client/test": "npm:0.19.0"
     "@linaria/core": "npm:8.5.0"
     "@linaria/react": "npm:8.5.0"
     "@types/eslint": "npm:9.6.1"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:26.6.12"
-    "@types/react": "npm:19.3.3"
+    "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@typescript/native": "npm:typescript@7.1.2"
-    antd: "npm:6.7.3"
+    antd: "npm:6.7.4"
     classnames: "npm:2.5.1"
     core-js: "npm:3.51.0"
     eslint: "npm:10.17.0"
@@ -14383,9 +14382,9 @@ __metadata:
     "@ant-design/pro-layout": "npm:7.22.7"
     "@babel/core": "npm:^8.0.0"
     "@babel/runtime-corejs3": "npm:8.1.8"
-    "@data-client/graphql": "npm:0.19.2"
+    "@data-client/graphql": "npm:0.19.3"
     "@data-client/react": "npm:0.19.2"
-    "@data-client/rest": "npm:0.19.2"
+    "@data-client/rest": "npm:0.19.3"
     "@data-client/test": "npm:0.19.0"
     "@storybook/addon-docs": "npm:10.6.7"
     "@storybook/react": "npm:10.6.7"
@@ -14397,12 +14396,12 @@ __metadata:
     "@types/node": "npm:26.6.12"
     "@types/parse-link-header": "npm:2.0.3"
     "@types/prop-types": "npm:^15.7.5"
-    "@types/react": "npm:19.3.3"
+    "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@types/react-router": "npm:5.1.20"
     "@types/react-router-dom": "npm:5.3.3"
     "@typescript/native": "npm:typescript@^7.1.2"
-    antd: "npm:6.7.3"
+    antd: "npm:6.7.4"
     classnames: "npm:2.5.1"
     core-js: "npm:3.51.0"
     eslint: "npm:^10.0.0"
@@ -21719,7 +21718,7 @@ __metadata:
     "@commitlint/cli": "npm:19.8.1"
     "@commitlint/config-conventional": "npm:19.8.1"
     "@types/node": "npm:^26.0.0"
-    "@types/react": "npm:19.3.3"
+    "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@typescript/native": "npm:typescript@7.1.2"
     babel-loader: "npm:10.1.1"
@@ -23421,7 +23420,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"throttle-debounce@npm:^5.0.0, throttle-debounce@npm:^5.0.2":
+"throttle-debounce@npm:^5.0.0":
   version: 5.0.2
   resolution: "throttle-debounce@npm:5.0.2"
   checksum: 10c0/9a10ac51400b353562770721718486847adb5d7287c94a0c0d47df5326e8d47e5d92fcb74dac53d6734efb9344a2d46d68c7f996c2d0aedfd11446522e4bb356
