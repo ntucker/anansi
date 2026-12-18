@@ -60,6 +60,7 @@ for (const [name, { rewrite, version, hasJsApi }] of Object.entries(runtimes)) {
       assert.equal(options.strict, true);
       assert.equal(options.rootDir, join(app, 'src'));
       assert.deepEqual(options.paths, { '@/*': ['./src/*'] });
+      assert.equal(options.pathsBasePath, fixtures);
       assert.deepEqual(fileNames, [join(app, 'src', 'index.ts')]);
       assert.deepEqual(
         errors.map(({ code, category, messageText }) => ({
@@ -83,6 +84,18 @@ for (const [name, { rewrite, version, hasJsApi }] of Object.entries(runtimes)) {
       );
       assert.equal(options.module, 199);
       assert.deepEqual(options.paths, { '@/*': ['./src/*'] });
+    });
+
+    it('returns read errors for malformed JSON', () => {
+      const { options, errors } = withTypescript(rewrite, readTsConfig =>
+        readTsConfig(join(fixtures, 'malformed')),
+      );
+      assert.equal(options.strict, true);
+      // '}' expected, then no inputs found
+      assert.deepEqual(
+        errors.map(({ code }) => code),
+        [1005, 18003],
+      );
     });
 
     it('throws when no config file is found', () => {

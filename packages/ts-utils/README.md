@@ -18,11 +18,11 @@ const { options, fileNames, errors } = readTsConfig('./', 'tsconfig.json');
 
 ### `readTsConfig(path = './', configName = 'tsconfig.json')`
 
-Searches `path` and its parent directories for `configName`, then parses it, including `extends`, with `parseJsonConfigFileContent`. Returns a `ts.ParsedCommandLine` (`options`, `fileNames`, `errors`, ...). Relative paths resolve against `path`.
+Searches `path` and its parent directories for `configName`, then parses it, including `extends`, with `parseJsonConfigFileContent`. Returns a `ParsedTsConfig` (`options`, `fileNames`, `errors`, ...). Relative paths resolve against `path`.
 
-Throws if no config file is found. Parse errors are returned in `errors`, not thrown.
+Throws if no config file is found. Read errors (malformed JSON) and parse errors are returned in `errors`, not thrown.
 
-On TypeScript 7.1+, `errors` are converted to `ts.Diagnostic`'s shape (`messageText`, `code`, `category`) without a location, and enum options such as `target` have the same numeric values as in TypeScript 6.
+`ParsedTsConfig` is declared by this package rather than imported from `typescript`, so its types also work where TypeScript 7 has no compiler types. On TypeScript 7.1+, `errors` carry `messageText`, `code` and `category` without a location, and enum options such as `target` have the same numeric values as in TypeScript 6.
 
 ### TypeScript 7.0
 

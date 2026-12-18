@@ -2,16 +2,36 @@ import { existsSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import * as ts from 'typescript';
 
+/** Parsed tsconfig, typed without `typescript` since TypeScript 7 exports no compiler types. */
+export interface ParsedTsConfig {
+  options: Record<string, any>;
+  fileNames: string[];
+  /** Read and parse errors */
+  errors: TsConfigDiagnostic[];
+  raw?: any;
+}
+export interface TsConfigDiagnostic {
+  messageText: string | DiagnosticMessageChain;
+  category: number;
+  code: number;
+}
+export interface DiagnosticMessageChain {
+  messageText: string;
+  category: number;
+  code: number;
+  next?: DiagnosticMessageChain[];
+}
+
 export function readTsConfig(
   path = './',
   configName = 'tsconfig.json',
-): ts.ParsedCommandLine {
+): ParsedTsConfig {
   return ts.sys ?
       readWithJsApi(path, configName)
     : readWithSyncApi(path, configName);
 }
 
-function readWithJsApi(path: string, configName: string) {
+function readWithJsApi(path: string, configName: string): ParsedTsConfig {
   const parseConfigHost = {
     fileExists: ts.sys.fileExists,
     readFile: ts.sys.readFile,
@@ -21,31 +41,27 @@ function readWithJsApi(path: string, configName: string) {
 
   const configFileName = ts.findConfigFile(path, ts.sys.fileExists, configName);
   if (!configFileName) throw notFound(path, configName);
-  const configFile = ts.readConfigFile(configFileName, ts.sys.readFile);
-  const compilerOptions = ts.parseJsonConfigFileContent(
-    configFile.config,
-    parseConfigHost,
-    path,
-  );
-  return compilerOptions;
+  const { config, error } = ts.readConfigFile(configFileName, ts.sys.readFile);
+  const parsed = ts.parseJsonConfigFileContent(config, parseConfigHost, path);
+  return error ? { ...parsed, errors: [error, ...parsed.errors] } : parsed;
 }
 
 /** Subset of TypeScript 7.1+ `typescript/sync` that we use. */
 interface SyncAPI {
-  readConfigFile(file: string): { config: unknown };
+  readConfigFile(file: string): { config: unknown; error?: SyncDiagnostic };
   parseJsonConfigFileContent(
     json: unknown,
     options: { configDirectory: string },
-  ): Omit<ts.ParsedCommandLine, 'errors'> & { errors: SyncDiagnostic[] };
+  ): Omit<ParsedTsConfig, 'errors'> & { errors: SyncDiagnostic[] };
   close(): void;
 }
 interface SyncDiagnostic {
   code: number;
-  category: ts.DiagnosticCategory;
+  category: number;
   text: string;
 }
 
-function readWithSyncApi(path: string, configName: string) {
+function readWithSyncApi(path: string, configName: string): ParsedTsConfig {
   let API: new () => SyncAPI;
   try {
     ({ API } = require('typescript/sync'));
@@ -60,18 +76,13 @@ function readWithSyncApi(path: string, configName: string) {
   if (!configFileName) throw notFound(path, configName);
   const api = new API();
   try {
-    const { config } = api.readConfigFile(configFileName);
+    const { config, error } = api.readConfigFile(configFileName);
     const parsed = api.parseJsonConfigFileContent(config, { configDirectory });
     return {
       ...parsed,
-      errors: parsed.errors.map(({ code, category, text }): ts.Diagnostic => ({
-        file: undefined,
-        start: undefined,
-        length: undefined,
-        code,
-        category,
-        messageText: text,
-      })),
+      errors: [...(error ? [error] : []), ...parsed.errors].map(
+        ({ code, category, text }) => ({ code, category, messageText: text }),
+      ),
     };
   } finally {
     api.close();
