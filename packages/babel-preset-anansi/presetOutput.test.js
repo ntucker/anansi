@@ -90,9 +90,15 @@ describe('buildPreset', () => {
       { compilerOptions: { paths: { '@pkg/*': ['./.generated/*'] } } },
       '../.generated',
     ],
+    [
+      'against an explicit resolver cwd',
+      { extends: '../tsconfig.json' },
+      '../../shared',
+      { cwd: '..' },
+    ],
   ])(
     'should resolve tsconfig paths %s, from a different cwd',
-    (_, appConfig, expected) => {
+    (_, appConfig, expected, resolver = {}) => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anansi-tsconfig-'));
       const files = {
         'tsconfig.json': JSON.stringify({
@@ -113,6 +119,7 @@ describe('buildPreset', () => {
         api.env.mockReturnValue('development');
         const preset = buildPreset(api, {
           tsConfigPath: path.join(dir, 'app', 'tsconfig.json'),
+          resolver: { root: [], alias: {}, ...resolver },
         });
         const { code } = require('@babel/core').transformSync(
           `export { x } from '@pkg/index';`,

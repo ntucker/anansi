@@ -225,12 +225,23 @@ function buildPreset(api, options = {}) {
       // TypeScript resolves paths against baseUrl, else the config that set them
       const pathsBase =
         tsconfig.options.baseUrl ?? tsconfig.options.pathsBasePath ?? dir;
+      // module-resolver resolves relative targets from its cwd; 'babelrc' and
+      // 'packagejson' vary per file, so those fall back to process.cwd()
+      const { cwd: resolverCwd } = options.resolver;
+      const aliasBase =
+        (
+          resolverCwd &&
+          resolverCwd !== 'babelrc' &&
+          resolverCwd !== 'packagejson'
+        ) ?
+          path.resolve(resolverCwd)
+        : process.cwd();
       for (const k in tsconfig.options.paths) {
         const key = globToRegExp(k).toString().replace('.*', '(.*)');
         // module-resolver only rewrites '.'-prefixed targets relative to each file
         const target = path
           .relative(
-            process.cwd(),
+            aliasBase,
             path.resolve(pathsBase, tsconfig.options.paths[k][0]),
           )
           .split(path.sep)
