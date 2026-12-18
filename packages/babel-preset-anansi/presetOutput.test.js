@@ -75,14 +75,24 @@ describe('buildPreset', () => {
   });
 
   it.each([
-    ['inherited from an extended config', { extends: '../tsconfig.json' }],
+    [
+      'inherited from an extended config',
+      { extends: '../tsconfig.json' },
+      '../../shared',
+    ],
     [
       'relative to baseUrl',
       { compilerOptions: { baseUrl: '..', paths: { '@pkg/*': ['shared/*'] } } },
+      '../../shared',
+    ],
+    [
+      'into a dot-prefixed directory',
+      { compilerOptions: { paths: { '@pkg/*': ['./.generated/*'] } } },
+      '../.generated',
     ],
   ])(
     'should resolve tsconfig paths %s, from a different cwd',
-    (_, appConfig) => {
+    (_, appConfig, expected) => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anansi-tsconfig-'));
       const files = {
         'tsconfig.json': JSON.stringify({
@@ -90,6 +100,7 @@ describe('buildPreset', () => {
         }),
         'app/tsconfig.json': JSON.stringify(appConfig),
         'shared/index.ts': 'export const x = 1;',
+        'app/.generated/index.ts': 'export const x = 1;',
       };
       for (const [file, content] of Object.entries(files)) {
         fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -112,7 +123,7 @@ describe('buildPreset', () => {
             presets: [preset],
           },
         );
-        expect(code).toContain(`from "../../shared"`);
+        expect(code).toContain(`from "${expected}"`);
       } finally {
         cwd.mockRestore();
         fs.rmSync(dir, { recursive: true });

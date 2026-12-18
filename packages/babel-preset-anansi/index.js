@@ -236,7 +236,10 @@ function buildPreset(api, options = {}) {
           .split(path.sep)
           .join('/');
         options.resolver.alias[key.substring(1, key.length - 1)] = (
-          target.startsWith('.') ? target : `./${target}`).replace('*', '\\1');
+          /^\.\.?(\/|$)/.test(target) ? target : `./${target}`).replace(
+          '*',
+          '\\1',
+        );
       }
       options.resolver.root = [
         ...(tsconfig.options.baseUrl ? [tsconfig.options.baseUrl] : []),
