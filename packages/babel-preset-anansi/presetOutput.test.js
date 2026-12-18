@@ -74,24 +74,51 @@ describe('buildPreset', () => {
     expect(preset.overrides).toBeDefined();
   });
 
-  it('should alias tsconfig paths without baseUrl', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anansi-tsconfig-'));
-    try {
-      fs.writeFileSync(
-        path.join(dir, 'tsconfig.json'),
-        JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } }),
-      );
-      api.env.mockReturnValue('development');
-      const [, resolver] = buildPreset(api, {
-        tsConfigPath: path.join(dir, 'tsconfig.json'),
-      }).plugins.find(
-        p => p && p[0] === require('babel-plugin-module-resolver').default,
-      );
-      expect(resolver.alias).toHaveProperty(['^@\\/(.*)$']);
-    } finally {
-      fs.rmSync(dir, { recursive: true });
-    }
-  });
+  it.each([
+    ['inherited from an extended config', { extends: '../tsconfig.json' }],
+    [
+      'relative to baseUrl',
+      { compilerOptions: { baseUrl: '..', paths: { '@pkg/*': ['shared/*'] } } },
+    ],
+  ])(
+    'should resolve tsconfig paths %s, from a different cwd',
+    (_, appConfig) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anansi-tsconfig-'));
+      const files = {
+        'tsconfig.json': JSON.stringify({
+          compilerOptions: { paths: { '@pkg/*': ['./shared/*'] } },
+        }),
+        'app/tsconfig.json': JSON.stringify(appConfig),
+        'shared/index.ts': 'export const x = 1;',
+      };
+      for (const [file, content] of Object.entries(files)) {
+        fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+        fs.writeFileSync(path.join(dir, file), content);
+      }
+      const cwd = jest
+        .spyOn(process, 'cwd')
+        .mockReturnValue(path.join(dir, 'app'));
+      try {
+        api.env.mockReturnValue('development');
+        const preset = buildPreset(api, {
+          tsConfigPath: path.join(dir, 'app', 'tsconfig.json'),
+        });
+        const { code } = require('@babel/core').transformSync(
+          `export { x } from '@pkg/index';`,
+          {
+            filename: path.join(dir, 'app', 'src', 'test.ts'),
+            babelrc: false,
+            configFile: false,
+            presets: [preset],
+          },
+        );
+        expect(code).toContain(`from "../../shared"`);
+      } finally {
+        cwd.mockRestore();
+        fs.rmSync(dir, { recursive: true });
+      }
+    },
+  );
 
   it('should handle decorators configuration', () => {
     api.env.mockReturnValue('development');

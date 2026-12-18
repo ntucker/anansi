@@ -222,10 +222,21 @@ function buildPreset(api, options = {}) {
         readTsConfig(dir, base)
       : readTsConfig(dir);
     if (tsconfig.options.paths) {
+      // TypeScript resolves paths against baseUrl, else the config that set them
+      const pathsBase =
+        tsconfig.options.baseUrl ?? tsconfig.options.pathsBasePath ?? dir;
       for (const k in tsconfig.options.paths) {
         const key = globToRegExp(k).toString().replace('.*', '(.*)');
-        options.resolver.alias[key.substring(1, key.length - 1)] =
-          './' + tsconfig.options.paths[k][0].replace('*', '\\1');
+        // module-resolver only rewrites '.'-prefixed targets relative to each file
+        const target = path
+          .relative(
+            process.cwd(),
+            path.resolve(pathsBase, tsconfig.options.paths[k][0]),
+          )
+          .split(path.sep)
+          .join('/');
+        options.resolver.alias[key.substring(1, key.length - 1)] = (
+          target.startsWith('.') ? target : `./${target}`).replace('*', '\\1');
       }
       options.resolver.root = [
         ...(tsconfig.options.baseUrl ? [tsconfig.options.baseUrl] : []),
