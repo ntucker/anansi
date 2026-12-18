@@ -458,15 +458,22 @@ function tsconfigPathAliases(compilerOptions, configDir, resolverCwd) {
   const aliases = {};
   for (const k in compilerOptions.paths) {
     const key = globToRegExp(k).toString().replace('.*', '(.*)');
-    const target = path
-      .relative(aliasBase, path.resolve(pathsBase, compilerOptions.paths[k][0]))
-      .split(path.sep)
-      .join('/');
-    // module-resolver only rewrites '.'-prefixed targets relative to each file
-    aliases[key.substring(1, key.length - 1)] = (
-      /^\.\.?(\/|$)/.test(target) ? target : `./${target}`).replace('*', '\\1');
+    const relative = path.relative(
+      aliasBase,
+      path.resolve(pathsBase, compilerOptions.paths[k][0]),
+    );
+    // path.relative stays absolute across Windows drives
+    const target =
+      path.isAbsolute(relative) ? relative : toRelativeSpecifier(relative);
+    aliases[key.substring(1, key.length - 1)] = target.replace('*', '\\1');
   }
   return aliases;
+}
+
+// module-resolver only rewrites '.'-prefixed targets relative to each file
+function toRelativeSpecifier(relativePath) {
+  const posix = relativePath.split(path.sep).join('/');
+  return /^\.\.?(\/|$)/.test(posix) ? posix : `./${posix}`;
 }
 
 function getEnvOptions(
