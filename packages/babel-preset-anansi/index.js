@@ -462,18 +462,19 @@ function tsconfigPathAliases(compilerOptions, configDir, resolverCwd) {
       aliasBase,
       path.resolve(pathsBase, compilerOptions.paths[k][0]),
     );
+    // module-resolver reads backslashes in targets as regex escapes
+    const posix = relative.split(path.sep).join('/');
     // path.relative stays absolute across Windows drives
     const target =
-      path.isAbsolute(relative) ? relative : toRelativeSpecifier(relative);
+      path.isAbsolute(relative) ? posix : toRelativeSpecifier(posix);
     aliases[key.substring(1, key.length - 1)] = target.replace('*', '\\1');
   }
   return aliases;
 }
 
 // module-resolver only rewrites '.'-prefixed targets relative to each file
-function toRelativeSpecifier(relativePath) {
-  const posix = relativePath.split(path.sep).join('/');
-  return /^\.\.?(\/|$)/.test(posix) ? posix : `./${posix}`;
+function toRelativeSpecifier(posixPath) {
+  return /^\.\.?(\/|$)/.test(posixPath) ? posixPath : `./${posixPath}`;
 }
 
 function getEnvOptions(
