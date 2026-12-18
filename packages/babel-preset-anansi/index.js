@@ -222,36 +222,10 @@ function buildPreset(api, options = {}) {
         readTsConfig(dir, base)
       : readTsConfig(dir);
     if (tsconfig.options.paths) {
-      // TypeScript resolves paths against baseUrl, else the config that set them
-      const pathsBase =
-        tsconfig.options.baseUrl ?? tsconfig.options.pathsBasePath ?? dir;
-      // module-resolver resolves relative targets from its cwd; 'babelrc' and
-      // 'packagejson' vary per file, so those fall back to process.cwd()
-      const { cwd: resolverCwd } = options.resolver;
-      const aliasBase =
-        (
-          resolverCwd &&
-          resolverCwd !== 'babelrc' &&
-          resolverCwd !== 'packagejson'
-        ) ?
-          path.resolve(resolverCwd)
-        : process.cwd();
-      for (const k in tsconfig.options.paths) {
-        const key = globToRegExp(k).toString().replace('.*', '(.*)');
-        // module-resolver only rewrites '.'-prefixed targets relative to each file
-        const target = path
-          .relative(
-            aliasBase,
-            path.resolve(pathsBase, tsconfig.options.paths[k][0]),
-          )
-          .split(path.sep)
-          .join('/');
-        options.resolver.alias[key.substring(1, key.length - 1)] = (
-          /^\.\.?(\/|$)/.test(target) ? target : `./${target}`).replace(
-          '*',
-          '\\1',
-        );
-      }
+      Object.assign(
+        options.resolver.alias,
+        tsconfigPathAliases(tsconfig.options, dir, options.resolver.cwd),
+      );
       options.resolver.root = [
         ...(tsconfig.options.baseUrl ? [tsconfig.options.baseUrl] : []),
         ...(tsconfig.options.rootDir ?
@@ -469,6 +443,31 @@ function buildPreset(api, options = {}) {
 }
 
 module.exports = buildPreset;
+
+/** module-resolver aliases for tsconfig `paths`, pointing where TypeScript resolves them */
+function tsconfigPathAliases(compilerOptions, configDir, resolverCwd) {
+  // TypeScript resolves paths against baseUrl, else the config that set them
+  const pathsBase =
+    compilerOptions.baseUrl ?? compilerOptions.pathsBasePath ?? configDir;
+  // module-resolver resolves relative targets from its cwd; 'babelrc' and
+  // 'packagejson' vary per file, so those fall back to process.cwd()
+  const aliasBase =
+    resolverCwd && resolverCwd !== 'babelrc' && resolverCwd !== 'packagejson' ?
+      path.resolve(resolverCwd)
+    : process.cwd();
+  const aliases = {};
+  for (const k in compilerOptions.paths) {
+    const key = globToRegExp(k).toString().replace('.*', '(.*)');
+    const target = path
+      .relative(aliasBase, path.resolve(pathsBase, compilerOptions.paths[k][0]))
+      .split(path.sep)
+      .join('/');
+    // module-resolver only rewrites '.'-prefixed targets relative to each file
+    aliases[key.substring(1, key.length - 1)] = (
+      /^\.\.?(\/|$)/.test(target) ? target : `./${target}`).replace('*', '\\1');
+  }
+  return aliases;
+}
 
 function getEnvOptions(
   babelNode,
